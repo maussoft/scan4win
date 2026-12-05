@@ -6,7 +6,7 @@ scanner on your desk, with a webcam, and with photos of paper from your phone.
 There is no fax. Written in Go with
 [Windigo](https://github.com/rodrigocfd/windigo).
 
-![scan4win](screenshot1.png)
+![scan4win](screenshot.png)
 
 Every page that you scan is added to the same document, until you click New.
 To split, merge or annotate PDF files there is

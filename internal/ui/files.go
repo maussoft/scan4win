@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mevdschee/scan4win/internal/config"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/config"
+	"github.com/maussoft/scan4win/internal/scan"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/win"
 	"github.com/rodrigocfd/windigo/x/cosh"

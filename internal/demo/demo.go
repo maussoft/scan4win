@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/gofont/gobold"
 	"golang.org/x/image/font/gofont/goregular"

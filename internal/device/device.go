@@ -7,7 +7,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/scan"
 )
 
 // Device is a scanner or a webcam.

@@ -11,10 +11,10 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/mevdschee/scan4win/internal/config"
-	"github.com/mevdschee/scan4win/internal/demo"
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/config"
+	"github.com/maussoft/scan4win/internal/demo"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
@@ -22,8 +22,8 @@ import (
 
 const (
 	appName = "scan4win"
-	repoURL = "https://github.com/mevdschee/scan4win"
-	author  = "Maurits van der Schee"
+	repoURL = "https://github.com/maussoft/scan4win"
+	author  = "Maussoft B.V."
 	iconId  = 1 // RT_GROUP_ICON "#1" in winres/winres.json
 
 	windowClass = "scan4win"

@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
 )
 
 func TestSaveAndLoad(t *testing.T) {

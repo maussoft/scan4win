@@ -10,7 +10,7 @@ There is no fax. Written in Go with
 
 Every page that you scan is added to the same document, until you click New.
 To split, merge or annotate PDF files there is
-[pdf4win](https://github.com/mevdschee/pdf4win).
+[pdf4win](https://github.com/maussoft/pdf4win).
 
 Nothing is sent anywhere. The only network access is the update check that you
 start yourself.
@@ -131,7 +131,7 @@ not changed.
 ## Install
 
 Download `scan4win-<version>-amd64.msi` from the
-[releases](https://github.com/mevdschee/scan4win/releases) and run it. It
+[releases](https://github.com/maussoft/scan4win/releases) and run it. It
 installs `scan4win.exe` in `%LOCALAPPDATA%\Programs\scan4win` and adds a
 "scan4win" shortcut to the Start menu. It installs for the current user only,
 so it does not need admin rights. Newer versions replace older ones. The

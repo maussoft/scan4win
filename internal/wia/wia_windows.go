@@ -10,9 +10,9 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/mevdschee/scan4win/internal/com"
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/com"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
 	"golang.org/x/sys/windows"
 )
 

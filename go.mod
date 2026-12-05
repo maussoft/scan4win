@@ -1,4 +1,4 @@
-module github.com/mevdschee/scan4win
+module github.com/maussoft/scan4win
 
 go 1.27.3
 

@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mevdschee/scan4win/internal/demo"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/demo"
+	"github.com/maussoft/scan4win/internal/scan"
 )
 
 // far is the largest distance between the corners of two sheets.

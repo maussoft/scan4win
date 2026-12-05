@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
 )
 
 // Resolutions lists the dots per inch, in the order of the menu.

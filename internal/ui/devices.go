@@ -16,11 +16,11 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/mevdschee/scan4win/internal/config"
-	"github.com/mevdschee/scan4win/internal/device"
-	"github.com/mevdschee/scan4win/internal/scan"
-	"github.com/mevdschee/scan4win/internal/webcam"
-	"github.com/mevdschee/scan4win/internal/wia"
+	"github.com/maussoft/scan4win/internal/config"
+	"github.com/maussoft/scan4win/internal/device"
+	"github.com/maussoft/scan4win/internal/scan"
+	"github.com/maussoft/scan4win/internal/webcam"
+	"github.com/maussoft/scan4win/internal/wia"
 	"github.com/rodrigocfd/windigo/co"
 )
 

@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <!--
-    The scan4win icon: a sheet of paper that comes out of a scanner, with the
-    light of the scanner over it. It is drawn in the colours of the note4win
-    icon and, like that one, has no backdrop and sits on a 16 unit grid, so it
-    stays readable at 16 px (one grid unit is one pixel there). Rendered to PNG
-    by tools/genicon.
+    The scan4win icon: a sheet of paper with a camera in front of it. It is
+    drawn in the colours of the note4win icon and, like that one, has no
+    backdrop and sits on a 16 unit grid, so it stays readable at 16 px (one
+    grid unit is one pixel there). Rendered to PNG by tools/genicon.
   -->
   <defs>
-    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="16" y1="144" x2="240" y2="240">
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="64" y1="112" x2="224" y2="224">
       <stop offset="0" stop-color="#8AD4FB"/>
       <stop offset="1" stop-color="#3FA3EA"/>
     </linearGradient>
   </defs>
 
   <!-- paper -->
-  <rect x="48" y="16" width="160" height="144" rx="8" fill="#0B4F9E"/>
-  <rect x="64" y="32" width="128" height="128" fill="#F4F7FA"/>
-  <rect x="80" y="48" width="96" height="16" fill="#0B4F9E"/>
-  <rect x="80" y="80" width="96" height="16" fill="#8FA6BF"/>
-  <rect x="80" y="112" width="64" height="16" fill="#8FA6BF"/>
+  <rect x="16" y="16" width="160" height="208" rx="8" fill="#0B4F9E"/>
+  <rect x="32" y="32" width="128" height="176" fill="#F4F7FA"/>
+  <rect x="48" y="48" width="96" height="16" fill="#0B4F9E"/>
+  <rect x="48" y="80" width="64" height="16" fill="#8FA6BF"/>
 
-  <!-- scanner, with its light -->
-  <rect x="16" y="144" width="224" height="96" rx="24" fill="#0B4F9E"/>
-  <rect x="32" y="176" width="192" height="48" rx="8" fill="url(#body)"/>
-  <rect x="32" y="144" width="192" height="16" fill="#E5392F"/>
-  <rect x="176" y="192" width="32" height="16" fill="#F4F7FA"/>
+  <!-- camera -->
+  <rect x="96" y="96" width="96" height="48" rx="8" fill="#0B4F9E"/>
+  <rect x="48" y="112" width="192" height="128" rx="12" fill="#0B4F9E"/>
+  <rect x="64" y="128" width="160" height="96" fill="url(#body)"/>
+  <circle cx="144" cy="176" r="36" fill="#0B4F9E"/>
+  <circle cx="144" cy="176" r="18" fill="#F4F7FA"/>
+  <rect x="192" y="144" width="16" height="16" fill="#E5392F"/>
 </svg>

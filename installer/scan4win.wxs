@@ -7,7 +7,7 @@
 -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="scan4win" Language="1033" Version="$(var.Version)"
-           Manufacturer="Maurits van der Schee" UpgradeCode="AB1C04C0-EBD8-43D7-BE9F-3F3071CF1784">
+           Manufacturer="Maussoft B.V." UpgradeCode="AB1C04C0-EBD8-43D7-BE9F-3F3071CF1784">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
              Description="scan4win $(var.Version)" Comments="Scans paper with a scanner or a webcam, to PDF or PNG"/>
     <Media Id="1" Cabinet="scan4win.cab" EmbedCab="yes"/>

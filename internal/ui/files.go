@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/maussoft/scan4win/internal/config"
+	"github.com/maussoft/scan4win/internal/diag"
 	"github.com/maussoft/scan4win/internal/scan"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/win"
@@ -143,6 +144,7 @@ func (a *App) write(path string, again bool) bool {
 			}
 		}
 	}
+	logged := diag.File("save", path)
 	restore := waitCursor()
 	var err error
 	if format == config.FormatPNG {
@@ -162,6 +164,7 @@ func (a *App) write(path string, again bool) bool {
 		}
 	}
 	restore()
+	logged(err)
 	if err != nil {
 		a.warn("Cannot save "+path+".", err)
 		return false

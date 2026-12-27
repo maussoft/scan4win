@@ -192,6 +192,9 @@ committed. `run.sh` and `release.sh` generate it.
 `run.sh` builds `scan4win.exe` and runs it with Wine. Wine has no scanners, so
 use `--demo` there. `SCAN4WIN_THEME=dark ./run.sh --demo` shows the dark colours.
 
+`./screenshot.sh` makes the picture in this readme, with `--demo`
+in Wine and the title bar of Windows 11 drawn around it.
+
 The icon is `winres/icon.svg`. After changing it, run `go run ./tools/genicon`
 (needs Inkscape) to render the PNG files next to it. The icons of the toolbar
 are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)

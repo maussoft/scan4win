@@ -219,12 +219,19 @@ func merge(frames []*frame) (*Bitmap, Quad, bool) {
 				} else {
 					total = 0
 					for i := range layers {
+						// What a picture has at a pixel counts for more
+						// than what it has between its pixels, which is
+						// only a mean of them.
+						at := maps[i].at(u, v)
+						dx, dy := math.Abs(at.X-math.Floor(at.X)-0.5), math.Abs(at.Y-math.Floor(at.Y)-0.5)
+						near := (1 - 2*dx) * (1 - 2*dy)
+						weight := layers[i].weight * (0.05 + near*near)
 						var one [3]float64
-						layers[i].bits.sample(maps[i].at(u, v), &one)
+						layers[i].bits.sample(at, &one)
 						for c := range sum {
-							sum[c] += one[c] * layers[i].weight
+							sum[c] += one[c] * weight
 						}
-						total += layers[i].weight
+						total += weight
 					}
 				}
 				for c := range out.N {
@@ -261,7 +268,7 @@ func sharpen(b *Bitmap, r int) *Bitmap {
 					}
 					i := (y*b.W+x)*b.N + c
 					v := float64(b.Pix[i])
-					out.Pix[i] = uint8(min(max(v+(v-float64(sum)/float64(n))*1.1, 0), 255))
+					out.Pix[i] = uint8(min(max(v+(v-float64(sum)/float64(n))*2, 0), 255))
 				}
 			}
 		}

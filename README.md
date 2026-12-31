@@ -55,11 +55,16 @@ are 32-bit, and cannot be used by a 64-bit program.
 ## Using a webcam
 
 Choose the webcam and click Start Webcam. scan4win does not turn a webcam on
-before that. Put a sheet of paper under it, on something that is darker than the
-paper. A line shows where the paper is. When it lies still, scan4win collects
-pictures for about a second and combines them into one that is sharper and has
-less noise than each of them. Then put down the next sheet. Esc turns the webcam
-off.
+before that. Put a sheet of paper under it, on something of another colour
+than the paper: a table of wood, a dark mat, also a light table when the paper
+is whiter. A line shows where the paper is. When it lies still, scan4win
+collects pictures for about a second and combines them into one that is sharper
+and has less noise than each of them. Then put down the next sheet. Esc turns
+the webcam off.
+
+The line only shows when scan4win is sure that it sees paper, so that it does
+not take pictures of a window or a screen. On a table that is full of other
+things it can be unsure: Space takes the picture then.
 
 Space takes a picture at once, also when no paper is found. Turn "Webcam Takes
 Pictures by Itself" off in Settings to only take pictures that way.

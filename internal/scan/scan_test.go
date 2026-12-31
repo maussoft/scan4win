@@ -105,6 +105,35 @@ func TestPaperInPhoto(t *testing.T) {
 	}
 }
 
+// Paper does not have to be lighter than what it lies on, or much lighter.
+func TestPaperAndTable(t *testing.T) {
+	for name, c := range map[string][2][3]uint8{
+		"brown envelope on white": {{178, 150, 112}, {240, 240, 238}},
+		"white on light grey":     {{250, 250, 250}, {216, 215, 212}},
+		"blue on wood":            {{150, 180, 225}, {140, 100, 60}},
+	} {
+		const w, h = 1600, 1200
+		b := scan.NewBitmap(w, h, 3)
+		want := scan.Quad{{X: 420, Y: 180}, {X: 1210, Y: 230}, {X: 1160, Y: 1010}, {X: 380, Y: 960}}
+		back := want.Unmap()
+		for y := range h {
+			for x := range w {
+				colour := c[1]
+				if u, v := back(scan.Point{X: float64(x) + 0.5, Y: float64(y) + 0.5}); u >= 0 && v >= 0 && u <= 1 && v <= 1 {
+					colour = c[0]
+				}
+				copy(b.Pix[(y*w+x)*3:], colour[:])
+			}
+		}
+		q, ok := scan.Detect(b)
+		if !ok {
+			t.Errorf("%s: no paper found", name)
+		} else if d := far(q, want); d > 4 {
+			t.Errorf("%s: a corner is %.1f pixels off: %v", name, d, q)
+		}
+	}
+}
+
 func TestNoPaper(t *testing.T) {
 	table := demo.Scene(scan.NewBitmap(3, 3, 3), 1600, 1200, scan.Quad{{X: -90, Y: -90}, {X: -50, Y: -90}, {X: -50, Y: -50}, {X: -90, Y: -50}}, 4, 1)
 	sheet := demo.Letter("A letter", 210/25.4, 297/25.4, 150, 11)

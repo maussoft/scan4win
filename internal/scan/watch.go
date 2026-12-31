@@ -52,7 +52,8 @@ func (w *Watcher) Force(now time.Time) { w.forced, w.frames = now, nil }
 // Look looks at the next picture of the webcam. The picture is kept, and must
 // not be changed after it.
 func (w *Watcher) Look(b *Bitmap, now time.Time) Sight {
-	q, found := Detect(b)
+	q, value := find(b)
+	found := value > enough
 	s := Sight{Quad: q, Found: found}
 	if !w.forced.IsZero() {
 		if len(w.frames) == 0 {
@@ -60,6 +61,12 @@ func (w *Watcher) Look(b *Bitmap, now time.Time) Sight {
 		}
 		w.collect(b, q, found)
 		return w.finish(s, now)
+	}
+	// A webcam sees a room, with windows, doors and screens in it. Only what
+	// is paper for sure is followed, and once it is, for as long as it may
+	// be paper.
+	if found && value <= sure && w.since.IsZero() {
+		found, s.Found = false, false
 	}
 
 	moves := !found || w.since.IsZero()

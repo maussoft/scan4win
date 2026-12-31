@@ -40,3 +40,6 @@ go.work.sum
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# The photos that tools/testset measures on, and their lists
+/testset/

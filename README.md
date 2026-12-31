@@ -194,6 +194,11 @@ committed. `run.sh` and `release.sh` generate it.
     GOOS=windows go test -exec wine ./internal/wia ./internal/webcam
     ./run.sh --demo
 
+`go run ./tools/testset` measures how well the paper is found, on photos of
+which the corners are known. The photos and their lists are not in this
+repository: put your own in `testset/`, as the top of `tools/testset/main.go`
+tells.
+
 `run.sh` builds `scan4win.exe` and runs it with Wine. Wine has no scanners, so
 use `--demo` there. `SCAN4WIN_THEME=dark ./run.sh --demo` shows the dark colours.
 

@@ -178,7 +178,7 @@ func (s *Strip) paint() {
 			continue
 		}
 		cell := win.RECT{Left: a.px(2), Top: top + a.px(2), Right: rc.Right - a.px(2), Bottom: top + s.step() - a.px(2)}
-		if i == a.doc.Index() && a.live == nil {
+		if i == a.doc.Index() {
 			roundRect(hdc, cell, a.px(6), colors.checked, colors.checkedLine)
 		}
 		if pic := s.thumbs[p]; pic != nil {

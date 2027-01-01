@@ -8,7 +8,7 @@
 #   ./run.sh
 #
 # Arguments are passed to the program. With --demo it has a made-up
-# scanner and webcam, which Wine lacks, and keeps no settings:
+# scanner, which Wine lacks, and keeps no settings:
 #
 #   ./run.sh --demo
 #

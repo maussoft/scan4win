@@ -2,9 +2,8 @@
 
 Windows Fax and Scan is old and rarely updated. scan4win does the part of it
 that is still of use: scan, crop, and save as PDF or PNG. It works with the
-scanner on your desk, with a webcam, and with photos of paper from your phone.
-There is no fax. Written in Go with
-[Windigo](https://github.com/rodrigocfd/windigo).
+scanner on your desk and with photos of paper from your phone. There is no fax.
+Written in Go with [Windigo](https://github.com/rodrigocfd/windigo).
 
 ![scan4win](screenshot.png)
 
@@ -19,8 +18,6 @@ start yourself.
 
 - Scanners with a Windows driver (WIA): the glass, the feeder, and both sides
   of the sheets in the feeder.
-- Webcams: put a sheet under it and hold it still, and scan4win takes the
-  picture by itself.
 - JPEG and PNG pictures: with Import, by dropping them on the window, or on the
   command line. The way a phone was held is taken into account.
 - Finds the paper in a photo, cuts it out, makes it straight and takes the
@@ -52,29 +49,12 @@ A scanner needs a WIA driver, which comes with Windows or with the scanner.
 Scanners that only have a TWAIN driver are not supported: most of those drivers
 are 32-bit, and cannot be used by a 64-bit program.
 
-## Using a webcam
-
-Choose the webcam and click Start Webcam. scan4win does not turn a webcam on
-before that. Put a sheet of paper under it, on something of another colour
-than the paper: a table of wood, a dark mat, also a light table when the paper
-is whiter. A line shows where the paper is. When it lies still, scan4win
-collects pictures for about a second and combines them into one that is sharper
-and has less noise than each of them. Then put down the next sheet. Esc turns
-the webcam off.
-
-The line only shows when scan4win is sure that it sees paper, so that it does
-not take pictures of a window or a screen. On a table that is full of other
-things it can be unsure: Space takes the picture then.
-
-Space takes a picture at once, also when no paper is found. Turn "Webcam Takes
-Pictures by Itself" off in Settings to only take pictures that way.
-
-How much can be read depends on the webcam. One of 1920 x 1080 sees a whole A4
-at about 90 dpi when the sheet is upright in the picture, and at about 130 dpi
-when it is on its side. That is enough for usual text. Combining pictures helps,
-but does not make a scanner of it. Turn the page with Ctrl+L or Ctrl+R.
-
 ## Finding the paper
+
+scan4win looks for the paper in every picture that you import, cuts it out and
+makes it straight. It works best when the paper lies on something of another
+colour: a table of wood, a dark mat, also a light table when the paper is
+whiter.
 
 When the corners are not right, click Corners. It shows the whole picture with a
 handle at each corner of the paper. Drag them and press Enter. A picture without
@@ -104,8 +84,8 @@ is closed.
 
 | Key                    | Action                                           |
 | ---------------------- | ------------------------------------------------ |
-| Space                  | Scan, start the webcam, or take a picture        |
-| Esc                    | Cancel, or turn the webcam off                   |
+| Space                  | Scan                                             |
+| Esc                    | Cancel                                           |
 | Enter                  | Apply the corners                                |
 | Ctrl+N                 | New document                                     |
 | Ctrl+I, Ctrl+O         | Import pictures                                  |
@@ -129,9 +109,8 @@ is closed.
     scan4win --demo
 
 Pictures on the command line are imported. `--demo` is for trying scan4win
-without a scanner and for screenshots: it has a scanner and a webcam that are
-made up, and the settings of a first run. The saved settings are not read and
-not changed.
+without a scanner and for screenshots: it has a scanner that is made up, and
+the settings of a first run. The saved settings are not read and not changed.
 
 ## Install
 
@@ -191,7 +170,7 @@ from `winres/` into `cmd/scan4win/rsrc_windows_<arch>.syso`, which is not
 committed. `run.sh` and `release.sh` generate it.
 
     go test ./...
-    GOOS=windows go test -exec wine ./internal/wia ./internal/webcam
+    GOOS=windows go test -exec wine ./internal/wia
     ./run.sh --demo
 
 `go run ./tools/testset` measures how well the paper is found, on photos of
@@ -234,15 +213,14 @@ token from the SimplySign mobile app. SimplySign Desktop is not needed.
 
 - `internal/scan`: the pages, without a user interface and tested on any
   platform. Finding the paper (`detect.go`), its size (`paper.go`), taking the
-  shadows off (`clean.go`), following the paper and combining pictures of a
-  webcam (`watch.go`), a page and what can be done with it (`page.go`), the
-  document with undo (`document.go`), and PDF and PNG (`encode.go`).
-- `internal/device`: what a scanner and a webcam can do. `internal/wia` has the
-  real scanners, `internal/webcam` the real webcams (Media Foundation) and
-  `internal/demo` those that are made up. `internal/com` calls COM objects.
+  shadows off (`clean.go`), a page and what can be done with it (`page.go`),
+  the document with undo (`document.go`), and PDF and PNG (`encode.go`).
+- `internal/device`: what a scanner can do. `internal/wia` has the real
+  scanners and `internal/demo` one that is made up. `internal/com` calls COM
+  objects.
 - `internal/ui`: the window. `app.go` the window and its commands, `devices.go`
-  scanning, importing and the webcam, `canvas.go` the page, `strip.go` the small
-  pages at the left, `toolbar.go` the toolbar, `files.go` opening and saving.
+  scanning and importing, `canvas.go` the page, `strip.go` the small pages at
+  the left, `toolbar.go` the toolbar, `files.go` opening and saving.
 - `internal/icons`: the icons of the toolbar, drawn from SVG.
 - `internal/config`, `internal/update`: settings and the update check.
 

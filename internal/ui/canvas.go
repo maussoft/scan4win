@@ -2,9 +2,8 @@
 
 package ui
 
-// The largest part of the window: the page that is shown, as large as fits, the
-// picture that it comes from with the corners of the paper, or what the webcam
-// sees.
+// The largest part of the window: the page that is shown, as large as fits, or
+// the picture that it comes from with the corners of the paper.
 
 import (
 	"image"
@@ -18,11 +17,9 @@ import (
 
 const (
 	// Colours, as Windows counts them: blue first.
-	boxLine   = 0x00D77800 // around the box of a crop, and between the corners
-	foundLine = 0x00209AFF // around paper that the webcam sees
-	takenLine = 0x0040B020 // and that is being taken, or was
-	bannerBg  = 0x00303030
-	bannerFg  = 0x00FFFFFF
+	boxLine  = 0x00D77800 // around the box of a crop, and between the corners
+	bannerBg = 0x00303030
+	bannerFg = 0x00FFFFFF
 
 	// paleBlend makes what is drawn paler: two fifths of the way to the
 	// white that is blended over it. It is a BLENDFUNCTION.
@@ -62,7 +59,7 @@ func newCanvas(parent ui.Parent, app *App) *Canvas {
 
 func (c *Canvas) Hwnd() win.HWND { return c.ctl.Hwnd() }
 
-// Refresh shows the document, the corners or the webcam as they are now.
+// Refresh shows the document or the corners as they are now.
 func (c *Canvas) Refresh() {
 	c.drop()
 	p := c.app.page()
@@ -80,9 +77,6 @@ func (c *Canvas) fit() {
 	}
 	defer invalidate(h)
 	rc, _ := h.GetClientRect()
-	if l := c.app.live; l != nil {
-		l.resize(rc.Right, rc.Bottom)
-	}
 	p := c.app.page()
 	if p == nil {
 		c.pic.free()
@@ -299,8 +293,6 @@ func (c *Canvas) paint() {
 	procSetBkMode.Call(hdc, 1) // TRANSPARENT
 	fillRect(hdc, &rc, colors.window)
 	switch {
-	case a.live != nil:
-		c.paintLive(hdc, rc)
 	case c.pic != nil:
 		c.paintPage(hdc)
 	case a.status == "":
@@ -308,13 +300,11 @@ func (c *Canvas) paint() {
 	}
 	switch {
 	case a.status != "":
-		c.banner(hdc, rc, a.status, 0)
-	case a.live != nil:
-		c.banner(hdc, rc, a.live.text(a.making), a.live.sight.Progress)
+		c.banner(hdc, rc, a.status)
 	case a.tool == toolCorners:
-		c.banner(hdc, rc, "Drag the corners to those of the paper. Enter applies, Esc cancels.", 0)
+		c.banner(hdc, rc, "Drag the corners to those of the paper. Enter applies, Esc cancels.")
 	case a.tool == toolCrop && !c.boxing:
-		c.banner(hdc, rc, "Drag a box around what is to stay. Esc cancels.", 0)
+		c.banner(hdc, rc, "Drag a box around what is to stay. Esc cancels.")
 	}
 	procSelectObject.Call(hdc, old)
 	buf.show(uintptr(hdcW))
@@ -359,40 +349,13 @@ func outline(hdc uintptr, pts [4]win.POINT, width int32, color uint32) {
 	}
 }
 
-// paintLive paints what the webcam sees, with a line around the paper.
-func (c *Canvas) paintLive(hdc uintptr, rc win.RECT) {
-	l := c.app.live
-	if l.pic == nil {
-		return
-	}
-	w, h := int32(l.pic.w), int32(l.pic.h)
-	x, y := (rc.Right-w)/2, (rc.Bottom-h)/2
-	l.pic.blit(hdc, x, y, win.RECT{Right: w, Bottom: h})
-	if !l.sight.Found {
-		return
-	}
-	var pts [4]win.POINT
-	for i, p := range l.quad {
-		pts[i] = win.POINT{X: x + int32(p.X*float64(w)), Y: y + int32(p.Y*float64(h))}
-	}
-	color := uint32(foundLine)
-	if l.sight.Progress > 0 || l.sight.Taken {
-		color = takenLine
-	}
-	outline(hdc, pts, c.app.px(4), color)
-}
-
-// banner paints a text at the bottom, with how far something is.
-func (c *Canvas) banner(hdc uintptr, rc win.RECT, text string, progress float64) {
+// banner paints a text at the bottom.
+func (c *Canvas) banner(hdc uintptr, rc win.RECT, text string) {
 	a := c.app
 	w, h := textWidth(hdc, text)+a.px(32), a.px(34)
 	x, y := (rc.Right-w)/2, rc.Bottom-h-a.px(14)
 	box := win.RECT{Left: x, Top: y, Right: x + w, Bottom: y + h}
 	roundRect(hdc, box, a.px(10), bannerBg, noColor)
-	if progress > 0 && progress < 1 {
-		part := win.RECT{Left: x + a.px(8), Top: box.Bottom - a.px(5), Right: x + a.px(8) + int32(float64(w-a.px(16))*progress), Bottom: box.Bottom - a.px(2)}
-		fillRect(hdc, &part, takenLine)
-	}
 	procSetTextColor.Call(hdc, bannerFg)
 	drawText(hdc, text, &box, dtSingleLine|dtCenter|dtVCenter|dtNoPrefix)
 }
@@ -412,10 +375,8 @@ func (c *Canvas) pale(hdc uintptr, rc win.RECT) {
 // paintText tells what to do when there are no pages.
 func (c *Canvas) paintText(hdc uintptr, rc win.RECT) {
 	text := "Click Scan to scan a page.\n\nOr drop pictures here: the paper is cut out of them."
-	if d, found := c.app.device(); found && d.Camera {
-		text = "Click Start Webcam and put a sheet of paper under it.\n\nOr drop pictures here: the paper is cut out of them."
-	} else if !found && !c.app.looking {
-		text = "No scanner or webcam was found. Connect one and press F5.\n\nOr drop pictures here: the paper is cut out of them."
+	if _, found := c.app.device(); !found && !c.app.looking {
+		text = "No scanner was found. Connect one and press F5.\n\nOr drop pictures here: the paper is cut out of them."
 	}
 	m := c.app.px(24)
 	all := win.RECT{Left: m, Top: 0, Right: max(m, rc.Right-m), Bottom: rc.Bottom}

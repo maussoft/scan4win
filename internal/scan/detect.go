@@ -27,7 +27,6 @@ const (
 	maxSheets  = 10   // the sheets of lines that are looked at closer
 	across     = 3    // how far from a side the colours are compared
 	enough     = -3   // the least value of what is taken for a sheet
-	sure       = -1.5 // and of what is a sheet for sure
 )
 
 // Detect finds the sheet of paper in a photo. It reports false when there is

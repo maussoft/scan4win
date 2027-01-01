@@ -56,7 +56,7 @@ func newToolbar(parent ui.Parent, app *App) *Toolbar {
 		Size(400, 40))
 	tb.items = []*tbItem{
 		{id: cmdScan, icon: "scan", label: "Scan", tip: "Scan a page (Space)"},
-		{id: cmdDevice, label: "Device", tip: "The scanner or webcam (Alt+D)", drop: true},
+		{id: cmdDevice, label: "Device", tip: "The scanner (Alt+D)", drop: true},
 		{id: cmdSettings, icon: "settings", label: "Settings", tip: "How to scan (Alt+T)", drop: true},
 		{id: cmdImport, icon: "image_add", label: "Import", tip: "Add pictures (Ctrl+I)"},
 		{sep: true},
@@ -92,11 +92,11 @@ func (tb *Toolbar) Height() int32 { return tb.topLine() + tb.app.px(40) }
 // Width is the width that all buttons need.
 func (tb *Toolbar) Width() int32 { return tb.width }
 
-// SetLabel gives a button another icon and text.
-func (tb *Toolbar) SetLabel(id uint16, icon, label, tip string) {
+// SetLabel gives a button another text.
+func (tb *Toolbar) SetLabel(id uint16, label string) {
 	for _, it := range tb.items {
 		if it.id == id {
-			it.icon, it.label, it.tip = icon, label, tip
+			it.label = label
 		}
 	}
 }

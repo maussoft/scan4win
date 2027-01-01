@@ -231,14 +231,3 @@ func (b *Bitmap) sample(p Point, sum *[3]float64) {
 		sum[c] += top*(1-ay) + low*ay
 	}
 }
-
-// NewPicture makes a page of a picture that a Watcher made, of which it is
-// known where the paper is.
-func NewPicture(src *Bitmap, q Quad, found bool, dpi int, mode Mode, paper string) *Page {
-	if !found {
-		return NewPhoto(src, dpi, mode, paper)
-	}
-	p := &Page{src: src, photo: true, Look: Look{Quad: q, DPI: dpi, Mode: mode, Clean: true, Edge: true}}
-	p.size(paper)
-	return p
-}

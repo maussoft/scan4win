@@ -1,5 +1,5 @@
-// Command scan4win scans paper with a scanner or a webcam, or takes it out of
-// photos, and saves it as a PDF or PNG file.
+// Command scan4win scans paper with a scanner, or takes it out of photos, and
+// saves it as a PDF or PNG file.
 package main
 
 import (
@@ -40,7 +40,7 @@ func main() {
 }
 
 // parseArgs reads the command line: pictures to import, and "--demo" for a
-// scanner and a webcam that are made up, for screenshots of scan4win itself.
+// scanner that is made up, for screenshots of scan4win itself.
 func parseArgs(args []string) (opts ui.Options) {
 	for _, arg := range args {
 		if strings.EqualFold(arg, "--demo") || strings.EqualFold(arg, "/demo") {

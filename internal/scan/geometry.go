@@ -86,7 +86,7 @@ func (q Quad) aspect(w, h int) float64 {
 	}
 	// The focal length of the lens follows from the corners too, but only
 	// when the sheet is at an angle in both directions. Otherwise that of a
-	// usual phone or webcam is near enough.
+	// usual phone is near enough.
 	long := float64(max(w, h))
 	f2 := -(n2[0]*n3[0] + n2[1]*n3[1]) / (n2[2] * n3[2])
 	if math.Abs(n2[2]) < 0.04 || math.Abs(n3[2]) < 0.04 || !(f2 > 0.5*0.5*long*long && f2 < 2*2*long*long) {
@@ -99,15 +99,8 @@ func (q Quad) aspect(w, h int) float64 {
 	return r
 }
 
-// Map is the place on the picture of a place on the sheet, from 0 to 1 along
-// its sides.
-func (q Quad) Map() func(u, v float64) Point {
-	m := q.homography()
-	return m.at
-}
-
-// Unmap is the other way around: the place on the sheet of a place on the
-// picture.
+// Unmap is the place on the sheet, from 0 to 1 along its sides, of a place on
+// the picture.
 func (q Quad) Unmap() func(p Point) (u, v float64) {
 	m := q.homography()
 	a, b, c, d, e, f, g, h := m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7]

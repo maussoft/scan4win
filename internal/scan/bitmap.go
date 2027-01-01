@@ -1,5 +1,5 @@
 // Package scan is what scan4win does with pictures: pages that are cut out of
-// what a scanner, a webcam or a JPEG file gave, the search for the paper in a
+// what a scanner or a JPEG or PNG file gave, the search for the paper in a
 // photo, the guess of its size, and the PDF and PNG files. It has no user
 // interface and works on any platform.
 package scan

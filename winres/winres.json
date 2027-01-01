@@ -16,7 +16,7 @@
           "name": "scan4win",
           "version": ""
         },
-        "description": "Scans paper with a scanner or a webcam, to PDF or PNG",
+        "description": "Scans paper with a scanner or from photos, to PDF or PNG",
         "minimum-os": "win10",
         "execution-level": "as invoker",
         "ui-access": false,

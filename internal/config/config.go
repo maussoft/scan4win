@@ -23,12 +23,11 @@ const (
 
 // Settings is everything that is remembered between runs.
 type Settings struct {
-	Device string    `json:"device"` // the id of the scanner or webcam
+	Device string    `json:"device"` // the id of the scanner
 	Source string    `json:"source"` // of a scanner: the glass or the feeder
 	DPI    int       `json:"dpi"`
 	Mode   scan.Mode `json:"mode"`
 	Paper  string    `json:"paper"` // the id of a size, "" to guess it
-	Auto   bool      `json:"auto"`  // a webcam takes pictures by itself
 
 	SaveDir   string `json:"saveDir"`   // the folder of the last file that was saved
 	ImportDir string `json:"importDir"` // and of the last one that was imported
@@ -44,7 +43,7 @@ type Settings struct {
 
 // Default returns the settings of a first run.
 func Default() *Settings {
-	return &Settings{Source: device.SourceGlass, DPI: 150, Mode: scan.ModeColor, Auto: true, Format: FormatPDF}
+	return &Settings{Source: device.SourceGlass, DPI: 150, Mode: scan.ModeColor, Format: FormatPDF}
 }
 
 // Dir returns the folder of the settings file.

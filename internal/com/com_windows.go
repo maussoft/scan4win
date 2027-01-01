@@ -1,5 +1,5 @@
-// Package com is the small part of COM that the scanners and the webcams need:
-// interface pointers with calls by place in the vtable, and BSTR.
+// Package com is the small part of COM that the scanners need: interface
+// pointers with calls by place in the vtable, and BSTR.
 package com
 
 import (

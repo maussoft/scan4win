@@ -1,8 +1,7 @@
 //go:build windows
 
 // Package ui is the scan4win window: a toolbar, the pages of the document in a
-// strip at the left and the page that is shown, or what the webcam sees, next
-// to it.
+// strip at the left and the page that is shown next to it.
 package ui
 
 import (

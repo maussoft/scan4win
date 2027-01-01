@@ -35,7 +35,7 @@ func showAbout(a *App) {
 	}
 	title := text(appName, 20, 34)
 	text(ver, 58, 20)
-	text("Scans paper with a scanner or a webcam, to PDF or PNG.", 86, 20)
+	text("Scans paper with a scanner or from photos, to PDF or PNG.", 86, 20)
 	text(fmt.Sprintf("© %d %s (author: Maurits van der Schee)", max(time.Now().Year(), 2026), author), 114, 20)
 	text("Released under the MIT License.", 136, 20)
 
@@ -131,10 +131,7 @@ func (a *App) checkForUpdates() {
 			id, _ := a.wnd.Hwnd().MessageBox(text, appName, flags)
 			return id
 		},
-		confirm: func() bool {
-			a.turnOff() // no more pages after the question to save
-			return a.confirmSave()
-		},
+		confirm: a.confirmSave,
 		quit: func() {
 			a.dirty = false // the question was asked above
 			a.wnd.Hwnd().PostMessage(co.WM_CLOSE, 0, 0)

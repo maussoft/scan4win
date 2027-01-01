@@ -53,7 +53,6 @@ const (
 	cmdNext
 	cmdScan
 	cmdRefresh
-	cmdAuto
 	cmdCancel
 	cmdApply
 	cmdHelp
@@ -72,7 +71,7 @@ const (
 
 // Options are the command line arguments.
 type Options struct {
-	Demo  bool     // a scanner and a webcam that are made up, and no settings
+	Demo  bool     // a scanner that is made up, and no settings
 	Files []string // to import
 }
 
@@ -107,12 +106,9 @@ type App struct {
 	saved int    // with how many pages
 	tool  tool
 
-	live *live // the webcam that is on, nil for none
-
 	job     context.CancelFunc // stops the scan or the import that runs, nil for none
 	status  string             // what it tells
-	making  int                // pictures of the webcam that become pages
-	closing bool               // close the window when all of that is done
+	closing bool               // close the window when that is done
 
 	mu    sync.Mutex
 	queue []func() // what other goroutines ask to do here, see post
@@ -215,7 +211,7 @@ func (a *App) buildMenu() win.HMENU {
 		nil,
 		cmdDelete, "D&elete Page\tDel")), "&Page")
 	appendMenu(bar, mfPopup, uintptr(menuOf(
-		cmdScan, "&Scan or Take a Picture\tSpace",
+		cmdScan, "&Scan\tSpace",
 		cmdRefresh, "&Look for Devices\tF5",
 		nil,
 		a.settingsMenu(), "S&ettings")), "&Scan")
@@ -245,9 +241,7 @@ func (a *App) settingsMenu() win.HMENU {
 	items = append(items, nil,
 		cmdSourceFirst+0, "Scan from the G&lass",
 		cmdSourceFirst+1, "Scan from the &Feeder",
-		cmdSourceFirst+2, "Scan from the Feeder, Both &Sides",
-		nil,
-		cmdAuto, "&Webcam Takes Pictures by Itself")
+		cmdSourceFirst+2, "Scan from the Feeder, Both &Sides")
 	return menuOf(items...)
 }
 
@@ -384,8 +378,7 @@ func (a *App) events() {
 	})
 	on.WmEraseBkgnd(func(_ ui.WmEraseBkgnd) int { return 1 }) // the windows in it fill it
 	on.WmClose(func() {
-		a.turnOff()
-		if a.busy() { // first the pages that are still to come, see closeWhenDone
+		if a.job != nil { // first the pages that are still to come, see startJob
 			a.closing = true
 			a.stopJob()
 			return
@@ -402,7 +395,6 @@ func (a *App) events() {
 	})
 	on.Wm(co.WM_QUERYENDSESSION, func(_ ui.Wm) uintptr {
 		a.saveSettings()
-		a.turnOff()
 		if a.dirty && a.doc.Len() > 0 {
 			return boolArg(a.confirmSave())
 		}
@@ -543,9 +535,6 @@ func (a *App) command(id uint16) {
 		a.scan()
 	case cmdRefresh:
 		a.findDevices(nil)
-	case cmdAuto:
-		a.cfg.Auto = !a.cfg.Auto
-		a.settingsChanged(nil)
 	case cmdPaperAuto:
 		a.cfg.Paper = ""
 		a.settingsChanged(func(p *scan.Page) *scan.Page { return p.SetPaper("") })
@@ -564,14 +553,8 @@ func (a *App) command(id uint16) {
 	}
 }
 
-// page is the page that is shown, nil when there is none or when the webcam is
-// shown.
-func (a *App) page() *scan.Page {
-	if a.live != nil {
-		return nil
-	}
-	return a.doc.Current()
-}
+// page is the page that is shown, nil when there is none.
+func (a *App) page() *scan.Page { return a.doc.Current() }
 
 // allowed tells whether a command can run in the state of the window.
 func (a *App) allowed(id uint16) bool {
@@ -579,7 +562,7 @@ func (a *App) allowed(id uint16) bool {
 	case cmdExit, cmdHelp, cmdAbout:
 		return true
 	case cmdCancel:
-		return a.job != nil || a.live != nil || a.tool != toolNone
+		return a.job != nil || a.tool != toolNone
 	case cmdApply:
 		return a.tool == toolCorners
 	case cmdPrevious:
@@ -592,9 +575,7 @@ func (a *App) allowed(id uint16) bool {
 	}
 	switch id {
 	case cmdNew:
-		return a.making == 0 && (a.doc.Len() > 0 || a.doc.CanUndo())
-	case cmdUpdate: // it can end the program
-		return a.making == 0
+		return a.doc.Len() > 0 || a.doc.CanUndo()
 	case cmdScan:
 		return len(a.devices) > 0 || !a.looking
 	case cmdSave, cmdSaveAs:
@@ -611,10 +592,6 @@ func (a *App) allowed(id uint16) bool {
 		return a.page() != nil
 	case cmdRefresh:
 		return !a.looking
-	}
-	if _, ok := index(id, cmdSourceFirst, len(device.Sources)); ok {
-		d, found := a.device()
-		return !found || !d.Camera
 	}
 	return true
 }
@@ -640,8 +617,6 @@ func (a *App) checked(id uint16) bool {
 	switch id {
 	case cmdPaperAuto:
 		return a.cfg.Paper == ""
-	case cmdAuto:
-		return a.cfg.Auto
 	case cmdCrop:
 		return a.tool == toolCrop
 	case cmdCorners:
@@ -698,9 +673,6 @@ func (a *App) edit(f func(*scan.Page) *scan.Page) {
 // the same to the page that is shown.
 func (a *App) settingsChanged(f func(*scan.Page) *scan.Page) {
 	a.keepSettings()
-	if a.live != nil {
-		a.live.set(a.cfg)
-	}
 	if f != nil && a.job == nil {
 		a.edit(f)
 	}
@@ -732,7 +704,6 @@ func (a *App) selectPage(i int) {
 	if i < 0 || i >= a.doc.Len() {
 		return
 	}
-	a.stopLive()
 	a.tool = toolNone
 	a.doc.Select(i)
 	a.show()
@@ -740,7 +711,6 @@ func (a *App) selectPage(i int) {
 
 // newDocument begins with an empty document.
 func (a *App) newDocument() {
-	a.turnOff()
 	if !a.confirmSave() {
 		return
 	}
@@ -766,16 +736,6 @@ func (a *App) cancel() {
 		a.view.drop()
 	case a.tool != toolNone:
 		a.setTool(toolNone)
-	default:
-		a.turnOff()
-	}
-}
-
-// turnOff turns the webcam off, when it is on, and shows the page again.
-func (a *App) turnOff() {
-	if a.live != nil {
-		a.stopLive()
-		a.show()
 	}
 }
 
@@ -907,15 +867,7 @@ func (a *App) update() {
 	case a.looking:
 		name = "Looking for devices..."
 	}
-	a.bar.SetLabel(cmdDevice, "", name, "The scanner or webcam (Alt+D)")
-	switch {
-	case found && d.Camera && a.live != nil:
-		a.bar.SetLabel(cmdScan, "camera", "Take Picture", "Take a picture now (Space)")
-	case found && d.Camera:
-		a.bar.SetLabel(cmdScan, "camera", "Start Webcam", "Turn the webcam on (Space)")
-	default:
-		a.bar.SetLabel(cmdScan, "scan", "Scan", "Scan a page (Space)")
-	}
+	a.bar.SetLabel(cmdDevice, name)
 	a.bar.Layout()
 }
 

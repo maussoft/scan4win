@@ -169,7 +169,7 @@ func (a *App) write(path string, again bool) bool {
 		a.warn("Cannot save "+path+".", err)
 		return false
 	}
-	// The webcam can have added a page while a question was asked.
+	// A scan can have added a page while a question was asked.
 	a.path, a.saved, a.dirty = path, len(pages), !slices.Equal(pages, a.doc.Pages())
 	a.cfg.SaveDir, a.cfg.Format = filepath.Dir(path), format
 	a.keepSettings()

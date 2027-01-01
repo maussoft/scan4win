@@ -1,11 +1,11 @@
-// Package demo has a scanner and a webcam that do not exist. They are there
-// for screenshots of scan4win and to try it where there are no real ones, as
-// under Wine, and their pictures are what the tests look for paper in.
+// Package demo has a scanner that does not exist. It is there for screenshots
+// of scan4win and to try it where there is no real one, as under Wine. Its
+// sheets, and the photos that are made of them here, are what the tests look
+// for paper in.
 package demo
 
 import (
 	"context"
-	"fmt"
 	"image"
 	"image/color"
 	"image/draw"
@@ -144,14 +144,11 @@ func Scene(sheet *scan.Bitmap, w, h int, q scan.Quad, noise float64, seed uint64
 	return out
 }
 
-// System is a computer with a scanner and a webcam.
+// System is a computer with a scanner.
 type System struct{}
 
 func (System) List() ([]device.Device, error) {
-	return []device.Device{
-		{ID: "demo-scanner", Name: "Example Scanner 2000"},
-		{ID: "demo-webcam", Name: "Example Webcam", Camera: true},
-	}, nil
+	return []device.Device{{ID: "demo-scanner", Name: "Example Scanner 2000"}}, nil
 }
 
 func wait(ctx context.Context, d time.Duration) bool {
@@ -189,40 +186,4 @@ func (System) Scan(ctx context.Context, id string, s device.Settings, on device.
 		on.Page(b, s.DPI)
 	}
 	return nil
-}
-
-// Watch shows a sheet that is put down, lies still with the small movements
-// of a hand that holds the webcam, and is replaced by another.
-func (System) Watch(ctx context.Context, id string, picture func(*scan.Bitmap)) error {
-	if id != "demo-webcam" {
-		return device.ErrGone
-	}
-	const w, h = 1280, 720
-	start := time.Now()
-	var sheet *scan.Bitmap
-	number := -1
-	for seed := uint64(1); ; seed++ {
-		if !wait(ctx, 50*time.Millisecond) {
-			return nil
-		}
-		t := time.Since(start).Seconds()
-		if n := int(t / 9); n != number {
-			number = n
-			sheet = Letter(fmt.Sprintf("Page %d of the report", n+1), 210/25.4, 297/25.4, 150, 11)
-		}
-		t = math.Mod(t, 9)
-		away := 0.0 // how far the sheet is from its place
-		if t < 1.2 {
-			away = 1.2 - t
-		} else if t > 8 {
-			away = t - 8
-		}
-		dx, dy := away*900+1.2*math.Sin(t*5), 1.1*math.Cos(t*3.7)
-		q := scan.Quad{{X: 452, Y: 46}, {X: 846, Y: 58}, {X: 886, Y: 672}, {X: 396, Y: 654}}
-		for i := range q {
-			q[i].X += dx
-			q[i].Y += dy
-		}
-		picture(Scene(sheet, w, h, q, 3, seed))
-	}
 }

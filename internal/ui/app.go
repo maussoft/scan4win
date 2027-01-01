@@ -562,7 +562,7 @@ func (a *App) allowed(id uint16) bool {
 	case cmdExit, cmdHelp, cmdAbout:
 		return true
 	case cmdCancel:
-		return a.job != nil || a.tool != toolNone
+		return a.job != nil || a.tool != toolNone || a.strip.dragging()
 	case cmdApply:
 		return a.tool == toolCorners
 	case cmdPrevious:
@@ -730,6 +730,8 @@ func (a *App) setTool(t tool) {
 // cancel gives up what is being done, one thing at a time.
 func (a *App) cancel() {
 	switch {
+	case a.strip.dragging():
+		a.strip.drop()
 	case a.job != nil:
 		a.stopJob()
 	case a.view.dragging():

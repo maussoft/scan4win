@@ -25,7 +25,8 @@ start yourself.
 - Color, grayscale, or black and white, at 100 to 600 dpi. The default is
   color at 150 dpi.
 - Guesses the size of the paper: A3, A4, A5, A6, Letter or Legal.
-- Turn and crop, move and delete pages, with undo and redo.
+- Turn and crop, move and delete pages, with undo and redo. Drag a small page
+  at the left to move it to another place.
 - Saves a PDF with all pages, or a PNG file for every page.
 - Copies a page to the clipboard.
 - Asks to save when you click New or close the window.

@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -215,6 +216,37 @@ func TestDocument(t *testing.T) {
 	if d.Len() != 2 || d.Pages()[0] != p[1] || d.Pages()[1] != p[2] {
 		t.Fatal("not everything was done again")
 	}
+}
+
+func TestMove(t *testing.T) {
+	var d scan.Document
+	var p [4]*scan.Page
+	for i := range p {
+		p[i] = scan.NewScan(scan.NewBitmap(10, 10, 1), 100, scan.ModeGray)
+		d.Add(p[i])
+	}
+	is := func(what string, current *scan.Page, want ...*scan.Page) {
+		t.Helper()
+		if !slices.Equal(d.Pages(), want) || d.Current() != current {
+			t.Fatal(what)
+		}
+	}
+	// The pages that a page passes move one place: they are not swapped.
+	d.Select(0)
+	if !d.Move(2) {
+		t.Fatal("the first page did not move")
+	}
+	is("the first page is not the third", p[0], p[1], p[2], p[0], p[3])
+	d.Select(3)
+	if !d.Move(-3) {
+		t.Fatal("the last page did not move")
+	}
+	is("the last page is not the first", p[3], p[3], p[1], p[2], p[0])
+	if d.Move(-1) || d.Move(4) {
+		t.Fatal("a page moved out of the document")
+	}
+	d.Undo()
+	is("the move was not undone", p[3], p[1], p[2], p[0], p[3])
 }
 
 func TestPNG(t *testing.T) {

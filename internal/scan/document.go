@@ -1,5 +1,7 @@
 package scan
 
+import "slices"
+
 // Document is the pages that are scanned, with undo.
 type Document struct {
 	state
@@ -59,15 +61,15 @@ func (d *Document) Delete() bool {
 	return true
 }
 
-// Move moves the page that is shown up or down a number of places.
+// Move moves the page that is shown up or down a number of places. The pages
+// that it passes move one place the other way.
 func (d *Document) Move(by int) bool {
 	to := d.current + by
 	if len(d.pages) == 0 || by == 0 || to < 0 || to >= len(d.pages) {
 		return false
 	}
-	pages := append([]*Page(nil), d.pages...)
-	pages[d.current], pages[to] = pages[to], pages[d.current]
-	d.set(pages, to)
+	pages := slices.Delete(slices.Clone(d.pages), d.current, d.current+1)
+	d.set(slices.Insert(pages, to, d.Current()), to)
 	return true
 }
 

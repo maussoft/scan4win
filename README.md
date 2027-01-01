@@ -183,7 +183,8 @@ tells.
 use `--demo` there. `SCAN4WIN_THEME=dark ./run.sh --demo` shows the dark colours.
 
 `./screenshot.sh` makes the picture in this readme, with `--demo`
-in Wine and the title bar of Windows 11 drawn around it.
+in Wine and the title bar of Windows 11 drawn around it. It shows Corners on a
+photo of a letter on a table, which `go run ./tools/demophoto photo.jpg` draws.
 
 The icon is `winres/icon.svg`. After changing it, run `go run ./tools/genicon`
 (needs Inkscape) to render the PNG files next to it. The icons of the toolbar

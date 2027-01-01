@@ -9,7 +9,8 @@
 #   ./screenshot.sh /tmp      # writes it somewhere else
 #
 # It builds scan4win.exe and runs it with --demo in Wine, on an invisible display
-# at 200% scaling. It scans a page with the made-up scanner.
+# at 200% scaling. It imports a photo of a letter on a table, and Corners shows
+# where the paper is in it.
 set -e
 cd "$(dirname "$0")"
 out=$(realpath "${1:-.}")
@@ -424,9 +425,16 @@ GOOS=windows GOARCH=amd64 go build -ldflags="-H windowsgui -X main.version=${ver
 
 # ---- the same in all 4win apps, up to here ----
 
-open_app 1700 1297
-click 120 75
-sleep 5
+# The photo is given on the command line, which imports it.
+go run ./tools/demophoto "$tmp/photo.jpg"
+start_app "$(winepath -w "$tmp/photo.jpg" 2>/dev/null 9>&-)"
+find_window "$app"
+xdotool windowsize "$id" 1700 1297
+xdotool windowfocus "$id" mousemove 2390 1590
+sleep 8
+# Corners, in the toolbar.
+click 1314 75
+sleep 3
 grab "$tmp/shot.png"
 bar "$tmp/shot.png" v 248 117 1180
 menu "$tmp/shot.png" File Edit Page Scan Help
